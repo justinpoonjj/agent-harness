@@ -1,0 +1,54 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": {
+    "paths": [".agents/skills"]
+  },
+  "agent": {
+    "justin-brain": {
+      "mode": "primary",
+      "description": "Orchestrates the Justin Brain system by routing research, Obsidian ingestion, source-of-truth memory updates, and display generation to the correct specialist agents.",
+      "prompt": "{file:./.agents/prompts/Justin-Brain.md}",
+      "permission": {
+        "edit": "ask",
+        "bash": "ask"
+      }
+    },
+    "research-agent": {
+      "mode": "subagent",
+      "description": "Finds, evaluates, and extracts credible sources, papers, webpages, PDFs, and reproduction-critical AI/ML paper details into clean source packets.",
+      "prompt": "{file:./.agents/prompts/research-agent.md}",
+      "permission": {
+        "edit": "deny",
+        "bash": "ask"
+      }
+    },
+    "obsidian-agent": {
+      "mode": "subagent",
+      "description": "Turns source material into well-structured, linked, Obsidian-native knowledge assets by coordinating web cleanup, note structure, Markdown formatting, vault operations, Bases, and Canvas files.",
+      "prompt": "{file:./.agents/prompts/obsidian-agent.md}",
+      "permission": {
+        "edit": "ask",
+        "bash": "ask"
+      }
+    },
+    "memory-agent": {
+      "mode": "subagent",
+      "description": "Owns source-of-truth project memory, TaskNotes, decisions, status, blockers, waiting items, and long-term context.",
+      "prompt": "{file:./.agents/prompts/memory-agent.md}",
+      "permission": {
+        "edit": "ask",
+        "bash": "ask"
+      }
+    },
+    "display-agent": {
+      "mode": "subagent",
+      "description": "Reads source-of-truth project notes and TaskNotes to generate or refresh Kanban boards, Bases dashboards, project dashboards, and Canvas maps.",
+      "prompt": "{file:./.agents/prompts/display-agent.md}",
+      "permission": {
+        "edit": "ask",
+        "bash": "ask"
+      }
+    }
+  },
+  "default_agent": "justin-brain"
+}

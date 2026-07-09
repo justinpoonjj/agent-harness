@@ -1,0 +1,79 @@
+# Known projects coordinated by this harness.
+# Paths are workspace-local and may be adjusted if projects move.
+
+projects:
+  digital-engineer:
+    name: Digital Engineer
+    type: agent-harness-project
+    repo: "C:/Users/justi/Justin_brain/Projects/Harness-MVP v2.0"
+    docs: "C:/Users/justi/Justin_brain/Second-Brain/Areas/AI-ML/10. Projects and Portfolio/Digital Engineer"
+    instructions:
+      - "workspace/AGENTS.md"
+      - "README.md"
+    commands:
+      test: "pytest tests/"
+      run: "python main.py"
+    notes: "Sequential agent pipeline with editable sandbox under workspace/."
+
+  bookworm-engineer:
+    name: BookWorm Engineer
+    type: agent-application
+    repo: "C:/Users/justi/Justin_brain/Projects/HTX-BookWormEngineer/BookWorm-Engineer"
+    docs: "C:/Users/justi/Justin_brain/Second-Brain/Areas/AI-ML/10. Projects and Portfolio/HTX-BookWormEngineer"
+    instructions:
+      - "AGENTS.md"
+      - "CLAUDE.md"
+    commands:
+      test: "pytest"
+      run: "bookworm"
+      index: "bookworm index"
+    notes: "Tool-calling agent with RAG and paper-to-code pipeline."
+
+  thirty-days-python:
+    name: 30 Days of Python
+    type: learning-project
+    repo: "C:/Users/justi/Justin_brain/Projects/30-Days-of-Python"
+    docs: "C:/Users/justi/Justin_brain/Second-Brain/Areas/AI-ML/3. Algorithms, Data Structures and Programming Language/Python"
+    instructions:
+      - "CLAUDE.md"
+    commands:
+      test: ""
+      run: ""
+    notes: "Learning exercises and review notes."
+
+  life-admin:
+    name: Life Admin
+    type: application
+    repo: "C:/Users/justi/Justin_brain/Projects/Life_Admin"
+    docs: "C:/Users/justi/Justin_brain/Second-Brain/Areas/AI-ML/10. Projects and Portfolio/Life_Admin"
+    instructions:
+      - "CLAUDE.md"
+    commands:
+      test: ""
+      run: ""
+    notes: "Fill commands and docs path when project conventions are confirmed."
+
+  leetcode-practices:
+    name: Leetcode Practices
+    type: practice-repo
+    repo: "C:/Users/justi/Justin_brain/Projects/Leetcode-Practices"
+    docs: "C:/Users/justi/Justin_brain/Second-Brain/Areas/AI-ML/3. Algorithms, Data Structures and Programming Language"
+    instructions:
+      - "CLAUDE.md"
+    commands:
+      test: ""
+      run: ""
+    notes: "Practice repository."
+
+  opencode-experimentation:
+    name: OpenCode Experimentation
+    type: research-harness-archive
+    repo: "C:/Users/justi/Justin_brain/Projects/OpenCode-Experimentation"
+    docs: "C:/Users/justi/Justin_brain/Second-Brain/Areas/AI-ML/10. Projects and Portfolio/OpenCode Experimentation"
+    instructions:
+      - "AGENTS.md"
+      - "README.md"
+    commands:
+      test: ""
+      run: ""
+    notes: "Previous research harness project kept as an individual project repo, not reused as the new root harness."
