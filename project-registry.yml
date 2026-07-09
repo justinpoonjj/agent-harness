@@ -1,5 +1,6 @@
-# Known projects coordinated by this harness.
+# Known implementation repositories coordinated by this harness.
 # Paths are workspace-local and may be adjusted if projects move.
+# This registry is for repo routing and project-local commands; Obsidian MOCs/hubs are the project-memory layer and current-active docs are focus shortcuts.
 
 projects:
   digital-engineer:
@@ -49,9 +50,9 @@ projects:
     instructions:
       - "CLAUDE.md"
     commands:
-      test: ""
-      run: ""
-    notes: "Fill commands and docs path when project conventions are confirmed."
+      test: "pytest"
+      run: "python main.py"
+    notes: "Existing partial prototype. Confirmed stack direction is TypeScript, Next.js, and Python; current repo includes static MVP plus Python agent/API modules."
 
   leetcode-practices:
     name: Leetcode Practices

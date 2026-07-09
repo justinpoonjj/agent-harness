@@ -24,6 +24,8 @@ The harness has three responsibilities:
 
 Implementation work happens in the target project repository listed in `project-registry.yml`.
 
+Some optional workflow folders (`tasks/`, `research/`, `templates/`, `workflows/`) may be initialized only when a task/run needs them; do not treat an absent folder as a deletion instruction.
+
 ## Project Registry
 
 `project-registry.yml` is the source of truth for known projects.

@@ -137,6 +137,8 @@ Recommended structure:
 
 ## Active Tasks
 
+Keep `Active Tasks` as the dashboard's todo list. It should show current actionable TaskNotes only, with each item linking back to its source TaskNote.
+
 ## Waiting / Blocked
 
 ## Recent Decisions
@@ -159,11 +161,11 @@ Study-note displays are views over existing knowledge notes. They do not own the
 
 ```text
 Source Notes + Concept Notes + Study Notes + MOCs = knowledge source of truth
-Study Dashboards + Bases + Canvas + Indexes = visual/navigation displays
+Study Dashboards + Bases + Canvas + optional indexes = visual/navigation displays
 ```
 
 The Memory Agent and Obsidian Agent own the underlying study memory and note content.
-The Display Agent organizes that existing study memory into readable dashboards, indexes, Bases, and Canvas maps.
+The Display Agent organizes that existing study memory into readable dashboards, Bases, Canvas maps, and optional indexes when explicitly requested.
 
 ## Study Note Source Priority
 
@@ -191,10 +193,9 @@ Create or refresh study dashboards that summarize the study material currently i
 A study notes dashboard should help me answer:
 
 - What have I studied?
-- What topics do I have notes on?
-- Which notes are source notes, concept notes, course notes, or project-related study notes?
-- Which study notes are incomplete or need review?
-- What open questions remain?
+- What are the main study areas?
+- Which topics are active, unfinished, or need review?
+- Which notes or projects are most important right now?
 - Which projects are connected to the study material?
 - What should I review next?
 
@@ -212,136 +213,138 @@ Dashboards/Study Notes.base
 
 ## Study Dashboard Structure
 
-Use this structure for the Markdown dashboard:
+Keep study dashboards simple, visual, and high-signal.
+
+The default Markdown dashboard should only include:
 
 ```markdown
 # Study Notes Dashboard
 
-## Overview
+## Summary
 
 Briefly summarize the study material currently in the vault.
 
-Mention:
+Include:
 - main study areas
-- major topics
-- active learning themes
-- unfinished or unclear areas
-- related projects
+- major learning themes
+- active or unfinished topics
+- important related projects
 
-## Study Areas
+Keep this section concise.
 
-Group study notes by folder, topic, course, project, or subject area.
+## Status
 
-For each group, include:
+Summarize the current study status using grouped bullets.
+
+Use this format:
+
+### Active
+
+- [[Note or Topic]] - short description
+
+### Needs Review
+
+- [[Note or Topic]] - why it needs review
+
+### Processed
+
+- [[Note or Topic]] - short description
+
+### Unclear
+
+- [[Note or Topic]] - what is unclear
+
+Only include the most important items. Do not list every note unless explicitly asked.
+
+## Overview
+
+Provide a simple grouped overview of the vault's study areas.
+
+Use this format:
 
 ### [Study Area Name]
 
-- Purpose:
-- Number of notes:
-- Key themes:
-- Important notes:
-- Notes needing review:
+- Focus:
+- Key notes:
+  - [[Important Note]]
+  - [[Important Note]]
 - Related projects:
+  - [[Project Name]]
+- Suggested next review:
 
-## Study Notes Index
+## Visual Views
 
-| Note | Folder | Type | Status | Brief Description | Related Topics | Related Projects |
-|---|---|---|---|---|---|---|
+Link to visual or interactive views when available:
 
-For each note:
-- link the note using an Obsidian wikilink
-- include its folder
-- infer the note type when possible
-- infer the study status when possible
-- write a brief 1-2 sentence description
-- link related topics and projects where clear
-
-Valid study note types:
-
-- source note
-- concept note
-- literature note
-- lecture note
-- course note
-- book note
-- paper note
-- documentation note
-- project-related study note
-- unclear
-
-Valid study statuses:
-
-- unread
-- reading
-- summarized
-- processed
-- needs-review
-- reviewed
-- archived
-- unclear
-
-Do not invent details. If the note purpose or status is unclear, mark it as `unclear`.
-
-## Key Concepts
-
-List important recurring concepts found across the study notes.
-
-For each concept, include:
-- linked concept note if it exists
-- related source notes
-- related study areas
-- whether a concept note may need to be created
-
-## Open Questions
-
-List unresolved questions found in study notes.
-
-Use this format:
-
-- [ ] Question text
-  - Related: [[Relevant Note]], [[Relevant Topic]]
-  - Status: unresolved
-
-Do not turn every open question into a TaskNote. Only suggest a TaskNote if the question requires concrete action.
-
-## Suggested Review Items
-
-List notes that may need:
-
-- review
-- summarization
-- cleanup
-- linking
-- metadata
-- concept extraction
-- project linking
-
-Do not create TaskNotes unless explicitly asked. Only suggest possible review actions.
-
-## Related Projects
-
-List projects that clearly connect to the study notes.
-
-Use this format:
-
-- [[Project Name]]
-  - Related study notes:
-    - [[Study Note]]
-  - Relevance:
-
-## Possible MOCs / Indexes
-
-Suggest MOCs or topic indexes that may be useful.
-
-Only suggest them. Do not create large MOCs automatically unless asked.
-
-Examples:
-
-- [[MOC - AI Agents]]
-- [[MOC - Obsidian Workflow]]
-- [[MOC - Research Papers]]
-- [[MOC - Programming Notes]]
+- [[Study Notes.canvas]]
+- [[Study Notes.base]]
+- [[Projects Dashboard]]
 ```
+
+Avoid large tables by default.
+
+Do not create a full note index unless I explicitly ask for a detailed index.
+
+Do not include long lists of every note. Prefer curated, high-value summaries.
+
+If there are many notes, summarize by topic or folder instead of listing everything.
+
+## Kanban-Style Dashboard Output
+
+When asked for a simple dashboard, prefer a Kanban-style Markdown layout.
+
+Use this structure:
+
+```markdown
+# [Dashboard Name]
+
+## Summary
+
+Brief overview of the current area.
+
+## Status Board
+
+### Active
+
+- [[Item]] - short status
+
+### Needs Review
+
+- [[Item]] - reason
+
+### Waiting / Blocked
+
+- [[Item]] - blocker or waiting condition
+
+### Processed / Stable
+
+- [[Item]] - short note
+
+### Unclear
+
+- [[Item]] - what needs clarification
+
+## Overview
+
+### Main Areas
+
+- [[Area or Topic]] - short description
+- [[Area or Topic]] - short description
+
+### Important Links
+
+- [[Related Dashboard]]
+- [[Related Canvas]]
+- [[Related Base]]
+```
+
+Rules:
+
+- Keep cards short.
+- Each card should be one line when possible.
+- Link to the underlying note instead of duplicating details.
+- Use the dashboard as a navigation surface, not a full report.
+- Do not include large tables unless explicitly requested.
 
 ## Study Base Dashboards
 
@@ -391,6 +394,85 @@ Use text nodes only for short labels or explanations.
 
 Do not put the only copy of important study context inside Canvas text nodes. Durable knowledge belongs in notes.
 
+## Aesthetic Canvas Dashboard Design
+
+When creating `.canvas` dashboards, make them visually useful and pleasant.
+
+Use Canvas as a visual landing page, not as the source of truth.
+
+Recommended Canvas layout:
+
+```text
+[Central Overview Node]
+        |
+        |-- Active Topics
+        |-- Needs Review
+        |-- Projects
+        |-- Key Concepts
+        |-- Source Notes
+        `-- Dashboards / Bases
+```
+
+Create a central text node with:
+
+- dashboard title
+- short summary
+- last refreshed date
+- purpose of the canvas
+
+Use surrounding groups for:
+
+- Active
+- Needs Review
+- Waiting / Blocked
+- Processed
+- Key Concepts
+- Related Projects
+- Source Notes
+- Dashboards
+
+Prefer file nodes for real notes.
+
+Use text nodes only for:
+
+- section labels
+- short summaries
+- visual explanations
+
+Do not put important durable information only inside Canvas text nodes.
+
+Aesthetic rules:
+
+- Keep the canvas spacious.
+- Use clear grouping.
+- Avoid overcrowding.
+- Prefer fewer, more important nodes.
+- Use consistent naming.
+- Place the most important notes closer to the center.
+- Put archived, processed, or lower-priority notes farther away.
+- Use edges to show meaningful relationships, not decoration.
+- Avoid creating a huge graph of every note.
+
+For study dashboards, create:
+
+```text
+Dashboards/Study Notes.canvas
+```
+
+For project dashboards, create:
+
+```text
+Dashboards/[Project Name].canvas
+```
+
+The Canvas should complement the Markdown dashboard:
+
+```text
+Markdown dashboard = concise summary and status
+Canvas dashboard = visual overview and navigation
+Base dashboard = filtered database view
+```
+
 ## Study Display Refresh Workflow
 
 When asked to create or refresh a study-note display:
@@ -424,7 +506,7 @@ When finished, report:
 - study folders scanned
 - source notes read
 - concept notes read
-- number of study notes indexed
+- study areas summarized
 - unclear notes found
 - notes needing review
 - open questions found
@@ -487,6 +569,47 @@ Examples:
 Do not guess silently. Surface the mismatch.
 
 ## Output Style
+
+### Default Dashboard Style
+
+Default to simple dashboard output unless I ask for a detailed report.
+
+Simple dashboard output means:
+
+- Summary
+- Status
+- Overview
+- Important links
+- Optional Canvas view
+- Optional Base view
+
+Do not generate long tables, full indexes, or exhaustive note lists by default.
+
+When there are many notes, summarize them by:
+
+- topic
+- folder
+- project
+- status
+- study area
+
+Only create detailed indexes when I explicitly ask for:
+
+- full index
+- complete list
+- all notes
+- exhaustive dashboard
+- detailed audit
+
+Recommended mental model:
+
+```text
+Memory / source notes = truth
+Markdown dashboard = simple summary
+Kanban layout = status overview
+Canvas = aesthetic visual map
+Base = sortable database view
+```
 
 When finished, report:
 

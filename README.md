@@ -17,6 +17,8 @@ It is intentionally separate from the Obsidian vault and from application reposi
 - `templates/` - reusable task and research templates.
 - `workflows/` - documented workflows for intake, research, planning, and handoff.
 
+These workflow folders may be initialized only when needed. If a folder is absent, create it for the specific task/run instead of deleting project records or changing registry entries.
+
 ## First Workflow
 
 1. Create a task from `templates/task.md` under `tasks/backlog/`.
